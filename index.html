@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B N Venkata Mahesh Dukka | Senior Java Engineer, Sydney</title>
+<meta name="description" content="Senior Java engineer with 11+ years in banking. Builds Spring Boot microservices, keeps them running, and automates the work around them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#14222b; --muted:#4d5f69; --line:#cfd9d9;
+  --accent:#0f6b64; --accent-ink:#ffffff; --ok:#1f9d63;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a20; --surface:#16252d; --ink:#e6eef0; --muted:#9fb2ba; --line:#274049;
+    --accent:#5cc7bb; --accent-ink:#0f1a20; --ok:#4fd18b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a20; --surface:#16252d; --ink:#e6eef0; --muted:#9fb2ba; --line:#274049;
+  --accent:#5cc7bb; --accent-ink:#0f1a20; --ok:#4fd18b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+header.top .brand{font:700 1.05rem var(--head);text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.4rem;align-items:center;font-weight:500;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.3rem .8rem;font:500 .85rem var(--body);cursor:pointer}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;padding:4.5rem 0 4rem;align-items:center}
+h1{font:700 clamp(2.6rem,6vw,4.4rem)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 1.25rem}
+.lede{font-size:1.3rem;line-height:1.5;max-width:34rem;margin:0 0 1.5rem}
+.where{color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.5rem}
+.status h2{font:700 1rem var(--head);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.4s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}100%{box-shadow:0 0 0 .9rem transparent}}
+.status dl{margin:0}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line);opacity:0;animation:in .5s ease forwards}
+.row:nth-of-type(1){animation-delay:.15s}.row:nth-of-type(2){animation-delay:.3s}.row:nth-of-type(3){animation-delay:.45s}.row:nth-of-type(4){animation-delay:.6s}
+@keyframes in{to{opacity:1}}
+.row dt{color:var(--muted);font-size:.95rem;max-width:15rem}
+.row dd{margin:0;font:700 1.35rem var(--head);white-space:nowrap}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>h2{font:700 clamp(1.7rem,3.5vw,2.2rem) var(--head);letter-spacing:-.01em;margin:0 0 .5rem}
+.sub{color:var(--muted);margin:0 0 2.2rem;max-width:40rem}
+.work{display:grid;grid-template-columns:14rem 1fr;gap:.5rem 2.5rem;padding:1.7rem 0;border-top:1px solid var(--line)}
+.work:first-of-type{border-top:0;padding-top:0}
+.work h3{font:700 1.25rem/1.25 var(--head);margin:0}
+.work p{margin:0 0 .6rem;max-width:42rem}
+.stack{color:var(--muted);font-size:.92rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 2rem 1.2rem}
+.timeline li::before{content:"";position:absolute;left:-1.95rem;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--accent)}
+.timeline h3{font:700 1.15rem var(--head);margin:0}
+.when{color:var(--muted);font-size:.92rem;margin:.1rem 0 .5rem}
+.timeline p{margin:0;max-width:42rem}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem 3rem}
+.skills h3{font:700 1rem var(--head);margin:0 0 .3rem}
+.skills p{margin:0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.two h3{font:700 1.1rem var(--head);margin:0 0 .6rem}
+.two p,.two li{margin:0 0 .6rem;color:var(--muted)}
+.two ul{padding-left:1.1rem;margin:0}
+.contact p{max-width:34rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (max-width:52rem){
+  .hero{grid-template-columns:1fr;padding:3rem 0}
+  .work{grid-template-columns:1fr}
+  .skills,.two{grid-template-columns:1fr}
+  nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .row{animation:none;opacity:1}.dot{animation:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">B N Venkata Mahesh Dukka</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>B N Venkata Mahesh Dukka</h1>
+        <p class="lede">Senior Java engineer. I build banking services, keep them running, and automate the work around them.</p>
+        <p class="where">11+ years in Australian banking. Based in Sydney. Completing an AI and Machine Learning certification program from Masai School in collaboration with IIT Patna.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="status" aria-label="Career highlights">
+        <h2><span class="dot" aria-hidden="true"></span>In production</h2>
+        <dl>
+          <div class="row"><dt>Uptime on mission-critical lending applications</dt><dd>99.9%</dd></div>
+          <div class="row"><dt>Years building and running bank systems</dt><dd>11+</dd></div>
+          <div class="row"><dt>Applications covered by my AI runbook assistant</dt><dd>13</dd></div>
+          <div class="row"><dt>Release approach</dt><dd>Zero downtime</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <p class="sub">Work from my role at a major Australian bank, described in general terms.</p>
+
+      <article class="work">
+        <h3>Banker-facing risk platform</h3>
+        <div>
+          <p>Independent Spring Boot microservices behind a micro front end. The services call downstream systems for data and expose APIs that other applications consume. I develop it and keep enhancing it as business needs change.</p>
+          <p class="stack">Java, Spring Boot, REST APIs, ReactJS, SQL Server</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>A support assistant that answers from the runbooks</h3>
+        <div>
+          <p>Thirteen applications, each with its own current state document and runbook, meant slow answers during incidents. I built a Copilot agent using retrieval-augmented generation that answers only from the approved documents. It saved the team significant time and has been extended to teams across the wider business.</p>
+          <p class="stack">Copilot agent, RAG, runbooks and documentation</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>Database documentation, generated</h3>
+        <div>
+          <p>Many legacy applications had no database documentation, so new joiners depended on subject matter experts. I wrote Python automation that reads SQL Server metadata (tables, columns, keys and relationships) and produces a ready-to-use HTML page, one click away. It speeds up investigations and supports migration and development work.</p>
+          <p class="stack">Python, SQL Server, HTML</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>Secrets and access control</h3>
+        <div>
+          <p>I moved credentials out of API configuration and into HashiCorp Vault, so expired or locked credentials rotate without code changes or redeployment. I defined role-based access policies, got business approval, and supported the move of application login to a single enterprise sign-on. I also manage load balancer certificates on Terraform-based code and am taking the process toward zero-touch.</p>
+          <p class="stack">HashiCorp Vault, RBAC, Terraform, F5</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>Remediation at scale</h3>
+        <div>
+          <p>Batch automation that remediated about 5,000 CMS groups and 15,000 securities across origination and security registry systems, supporting the accuracy of regulatory reporting.</p>
+          <p class="stack">Java, Spring Boot, Hibernate, SQL Server</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <p class="sub">I have moved between development and L3 support as the business needed, which is why I build services that are easy to run.</p>
+      <ol class="timeline">
+        <li>
+          <h3>Technology Lead, Senior Support Analyst (L3) and Senior Java Developer / Onsite Dev Lead</h3>
+          <p class="when">Infosys, working for a major Australian bank | 2016 to present</p>
+          <p>Own production support for business-critical Spring Boot applications, with 99.9% uptime and agreed SLAs. Develop and enhance microservices and APIs, lead and mentor teams through Agile delivery, and coordinate onshore and offshore teams. Recognised with a team award, client recognitions and several Infosys awards.</p>
+        </li>
+        <li>
+          <h3>Software Engineer</h3>
+          <p class="when">Sarana Systems | 2015 to 2016</p>
+          <p>Built and supported a cloud-based school management platform in Java, Spring and Android.</p>
+        </li>
+        <li>
+          <h3>Trainee Software Engineer</h3>
+          <p class="when">Softsol India | 2014 to 2015</p>
+          <p>Helped develop and support a cloud-based trading platform in Java 8, Spring and AngularJS.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills" style="margin-top:2rem">
+        <div><h3>Backend</h3><p>Java 8/17, Spring Boot, microservices, REST and SOAP, Hibernate/JPA</p></div>
+        <div><h3>Front end</h3><p>ReactJS, JavaScript, HTML, CSS</p></div>
+        <div><h3>Data</h3><p>SQL Server, SQL, data investigation</p></div>
+        <div><h3>Delivery</h3><p>Bamboo and Azure pipelines, Git, JUnit, Mockito, Jira, Confluence, Agile and Waterfall</p></div>
+        <div><h3>Reliability</h3><p>Incident and root cause analysis, Splunk, Elasticsearch, AppDynamics, zero-downtime releases, ITIL</p></div>
+        <div><h3>AI and automation</h3><p>Python, Copilot agents with RAG, GitHub Copilot and Claude for development and documentation</p></div>
+        <div><h3>Security</h3><p>HashiCorp Vault, RBAC, Snyk, SonarQube, HP Fortify</p></div>
+        <div><h3>Messaging</h3><p>Kafka (working knowledge, from the support side)</p></div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="two">
+        <div>
+          <h2 style="font:700 1.5rem var(--head);margin:0 0 1rem">Education</h2>
+          <h3>Master of Computer Applications</h3>
+          <p>Padmasri Dr. B.V. Raju Computer Education (Andhra University)</p>
+          <h3>B.Sc.</h3>
+          <p>K.G.R.L. Degree College (Andhra University)</p>
+        </div>
+        <div>
+          <h2 style="font:700 1.5rem var(--head);margin:0 0 1rem">Certifications</h2>
+          <ul>
+            <li><strong>AI and Machine Learning Certification Program</strong>, Masai School in collaboration with IIT Patna (completing December 2026)</li>
+            <li>Google Cybersecurity Professional Certificate</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Get in touch</h2>
+      <p>I am open to senior Java, technical lead and reliability roles. The quickest way to reach me is email.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:maheshdbhargava@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/maheshdbhargava" rel="noopener">Open LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>B N Venkata Mahesh Dukka, Sydney, Australia</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme'), root=document.documentElement;
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
