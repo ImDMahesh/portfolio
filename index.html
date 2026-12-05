@@ -85,6 +85,19 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
   .skills,.two{grid-template-columns:1fr}
   nav a{display:none}
 }
+
+html{scroll-padding-top:5rem}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+section>h2{position:relative;padding-bottom:.7rem}
+section>h2::after{content:"";position:absolute;left:0;bottom:0;width:2.6rem;height:3px;background:var(--accent);border-radius:2px}
+.role{color:var(--accent);font-weight:600;font-size:.92rem;margin:0 0 .4rem!important}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.chips span{font-size:.83rem;font-weight:500;padding:.2rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted)}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:0 0 1.6rem}
+.cap{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:1.2rem 1.3rem}
+.cap h3{font:700 1.1rem var(--head);margin:0 0 .4rem}
+.cap p{margin:0;color:var(--muted);font-size:.98rem}
+@media (max-width:52rem){.caps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   .row{animation:none;opacity:1}.dot{animation:none}html{scroll-behavior:auto}
 }
@@ -95,7 +108,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
   <header class="top">
     <a class="brand" href="#top">B N Venkata Mahesh Dukka</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#initiatives">AI and automation</a><a href="#projects">Projects</a><a href="#support">Support</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#data-ml">Data and ML</a><a href="#contact">Contact</a>
       <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
     </nav>
   </header>
@@ -107,7 +120,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
         <p class="lede">Senior Java engineer. I build banking services, keep them running, and automate the work around them.</p>
         <p class="where">11+ years in Australian banking. Based in Sydney. Completing an AI and Machine Learning certification program from Masai School in collaboration with IIT Patna.</p>
         <div class="btns">
-          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn primary" href="#projects">See my work</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -122,47 +135,84 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
       </aside>
     </div>
 
-    <section id="work">
-      <h2>Selected work</h2>
-      <p class="sub">Work from my role at a major Australian bank, described in general terms.</p>
+    <section id="initiatives">
+      <h2>AI and automation initiatives</h2>
+      <p class="sub">Two tools I built to cut manual support effort and reduce dependence on subject matter experts.</p>
 
       <article class="work">
-        <h3>Banker-facing risk platform</h3>
+        <h3>Copilot support assistant (RAG over runbooks)</h3>
         <div>
-          <p>Independent Spring Boot microservices behind a micro front end. The services call downstream systems for data and expose APIs that other applications consume. I develop it and keep enhancing it as business needs change.</p>
-          <p class="stack">Java, Spring Boot, REST APIs, ReactJS, SQL Server</p>
+          <p><strong>Problem.</strong> Thirteen applications, each with its own current state document and runbook, meant slow answers during incidents and investigations. People searched several documents or waited for an expert.</p>
+          <p><strong>Solution.</strong> I built a Copilot agent using retrieval-augmented generation, grounded on the full set of runbooks and documentation and set up to answer only from the approved documents, so the information it shares is accurate.</p>
+          <p><strong>Impact.</strong> It saved the team significant time and has been extended to teams across the wider business.</p>
+          <div class="chips"><span>Copilot agent</span><span>RAG</span><span>runbooks and documentation</span></div>
         </div>
       </article>
 
       <article class="work">
-        <h3>A support assistant that answers from the runbooks</h3>
+        <h3>ER diagram automation tool</h3>
         <div>
-          <p>Thirteen applications, each with its own current state document and runbook, meant slow answers during incidents. I built a Copilot agent using retrieval-augmented generation that answers only from the approved documents. It saved the team significant time and has been extended to teams across the wider business.</p>
-          <p class="stack">Copilot agent, RAG, runbooks and documentation</p>
+          <p><strong>Problem.</strong> Many legacy applications had no database documentation, so new joiners and investigators relied on experts to explain the data and its business, technical and client context.</p>
+          <p><strong>Solution.</strong> I wrote Python automation that reads SQL Server metadata (tables, columns, keys and relationships) and generates a ready-to-use HTML page, accessible from anywhere in one click.</p>
+          <p><strong>Impact.</strong> It removes the dependency on experts, speeds up issue investigation and supports migration and development work.</p>
+          <div class="chips"><span>Python</span><span>SQL Server</span><span>HTML</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Project experience</h2>
+      <p class="sub">Delivered for a major Australian bank, described in general terms.</p>
+
+      <article class="work">
+        <h3>Risk assessment platform (banker-facing)</h3>
+        <div>
+          <p class="role">Current project | Senior Java developer</p>
+          <p><strong>What it is.</strong> A banker-facing platform that sits between bankers and the loan origination system and runs risk calculations before a loan proceeds. It is built as a micro front end with independently managed microservices for different risk calculations. The services call downstream systems for data and expose APIs that other applications consume.</p>
+          <p><strong>What I do.</strong> Develop and enhance the services and APIs as business needs change.</p>
+          <div class="chips"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>ReactJS</span><span>SQL Server</span><span>Microservices</span></div>
         </div>
       </article>
 
       <article class="work">
-        <h3>Database documentation, generated</h3>
+        <h3>Business loan application and tracking platform</h3>
         <div>
-          <p>Many legacy applications had no database documentation, so new joiners depended on subject matter experts. I wrote Python automation that reads SQL Server metadata (tables, columns, keys and relationships) and produces a ready-to-use HTML page, one click away. It speeds up investigations and supports migration and development work.</p>
-          <p class="stack">Python, SQL Server, HTML</p>
+          <p class="role">Onsite dev lead / senior developer</p>
+          <p><strong>What it is.</strong> A platform that builds loan deals from source-system data and creates loans end to end, with a queue system that tracks origination and settlement. It serves bankers, credit managers and administrators, with access that depends on the type of user.</p>
+          <p><strong>What I did.</strong> Worked with business analysts on requirements and design, built the business logic and integrations, designed the persistence layer, mentored the team through sprints, and fixed security findings from code scans.</p>
+          <div class="chips"><span>Java 8</span><span>Spring Boot</span><span>Hibernate</span><span>REST and SOAP</span><span>SQL Server</span><span>Microservices</span></div>
         </div>
       </article>
 
+      <article class="work">
+        <h3>Back-book remediation: group security register automation</h3>
+        <div>
+          <p class="role">Onsite dev lead / senior developer</p>
+          <p><strong>What it is.</strong> Batch automation that remediated about 5,000 groups and 15,000 securities. Regulatory reporting requires security and account statuses to reflect the bank's accurate credit position, and the automation updates each security's status in the registry after business validations in the origination and registry systems.</p>
+          <p><strong>What I did.</strong> Handled requirements and design with business analysts, built the end-to-end business logic and integration, mentored the team, and resolved security findings with the security architect.</p>
+          <div class="chips"><span>Java 8</span><span>Spring Boot</span><span>Hibernate</span><span>SQL Server</span><span>Microservices</span></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>Platform migration: government securities registration gateway</h3>
+        <div>
+          <p class="role">Onsite dev lead / senior developer</p>
+          <p><strong>What it is.</strong> The single gateway from the bank's applications to the national government securities register. It registers securities during lending by consuming secured SOAP web services. The project upgraded out-of-support legacy software and hosting and migrated the application to the bank's strategic mid-range platform.</p>
+          <p><strong>What I did.</strong> Led development onsite and worked as a senior developer on the migration.</p>
+          <div class="chips"><span>Java 8</span><span>Spring Framework</span><span>SOAP and REST web services</span><span>IBM WebSphere Liberty</span><span>Hibernate</span><span>JSP</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="support">
+      <h2>Production support work</h2>
+      <p class="sub">Improvements I made as part of L3 production support.</p>
       <article class="work">
         <h3>Secrets and access control</h3>
         <div>
           <p>I moved credentials out of API configuration and into HashiCorp Vault, so expired or locked credentials rotate without code changes or redeployment. I defined role-based access policies, got business approval, and supported the move of application login to a single enterprise sign-on. I also manage load balancer certificates on Terraform-based code and am taking the process toward zero-touch.</p>
-          <p class="stack">HashiCorp Vault, RBAC, Terraform, F5</p>
-        </div>
-      </article>
-
-      <article class="work">
-        <h3>Remediation at scale</h3>
-        <div>
-          <p>Batch automation that remediated about 5,000 CMS groups and 15,000 securities across origination and security registry systems, supporting the accuracy of regulatory reporting.</p>
-          <p class="stack">Java, Spring Boot, Hibernate, SQL Server</p>
+          <div class="chips"><span>HashiCorp Vault</span><span>RBAC</span><span>Terraform</span><span>F5</span></div>
         </div>
       </article>
     </section>
@@ -172,9 +222,19 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
       <p class="sub">I have moved between development and L3 support as the business needed, which is why I build services that are easy to run.</p>
       <ol class="timeline">
         <li>
-          <h3>Technology Lead, Senior Support Analyst (L3) and Senior Java Developer / Onsite Dev Lead</h3>
-          <p class="when">Infosys, working for a major Australian bank | 2016 to present</p>
-          <p>Own production support for business-critical Spring Boot applications, with 99.9% uptime and agreed SLAs. Develop and enhance microservices and APIs, lead and mentor teams through Agile delivery, and coordinate onshore and offshore teams. Recognised with a team award, client recognitions and several Infosys awards.</p>
+          <h3>Technology Lead</h3>
+          <p class="when">Infosys | 2024 to present</p>
+          <p><strong>Client role:</strong> senior developer and onsite dev lead on a major Australian bank&rsquo;s lending platforms, also covering L3 production support with 99.9% uptime and agreed SLAs. I lead and mentor teams, coordinate onshore and offshore teams, and build the AI and automation tools described above. Recognised with a team award, client recognitions and several Infosys awards.</p>
+        </li>
+        <li>
+          <h3>Technology Analyst</h3>
+          <p class="when">Infosys | 2018 to May 2024</p>
+          <p><strong>Client role:</strong> senior developer on the bank&rsquo;s lending platforms, including the projects described above, with L3 production support as business needs required.</p>
+        </li>
+        <li>
+          <h3>Senior Systems Engineer</h3>
+          <p class="when">Infosys | 2016 to 2018</p>
+          <p><strong>Client role:</strong> senior developer on the bank&rsquo;s lending applications.</p>
         </li>
         <li>
           <h3>Software Engineer</h3>
@@ -196,11 +256,22 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
         <div><h3>Front end</h3><p>ReactJS, JavaScript, HTML, CSS</p></div>
         <div><h3>Data</h3><p>SQL Server, SQL, data investigation</p></div>
         <div><h3>Delivery</h3><p>Bamboo and Azure pipelines, Git, JUnit, Mockito, Jira, Confluence, Agile and Waterfall</p></div>
-        <div><h3>Reliability</h3><p>Incident and root cause analysis, Splunk, Elasticsearch, AppDynamics, zero-downtime releases, ITIL</p></div>
-        <div><h3>AI and automation</h3><p>Python, Copilot agents with RAG, GitHub Copilot and Claude for development and documentation</p></div>
+        <div><h3>Reliability and SRE practices</h3><p>Monitoring and observability (Splunk, Elasticsearch, AppDynamics), incident response and root cause analysis, SLA management, zero-downtime releases, automation, ITIL</p></div>
+        <div><h3>AI and automation</h3><p>Python, scikit-learn, EDA, Copilot agents with RAG, GitHub Copilot and Claude for development and documentation</p></div>
         <div><h3>Security</h3><p>HashiCorp Vault, RBAC, Snyk, SonarQube, HP Fortify</p></div>
         <div><h3>Messaging</h3><p>Kafka (working knowledge, from the support side)</p></div>
       </div>
+    </section>
+
+    <section id="data-ml">
+      <h2>Data and machine learning</h2>
+      <p class="sub">Hands-on with the classical data science toolkit, alongside my engineering work.</p>
+      <div class="caps">
+        <div class="cap"><h3>Exploratory data analysis</h3><p>Profiling datasets with Python, checking quality and patterns, and summarising what the data shows before any modelling.</p></div>
+        <div class="cap"><h3>scikit-learn</h3><p>Building and evaluating classical machine learning models with scikit-learn.</p></div>
+        <div class="cap"><h3>Classical machine learning</h3><p>Applying classical methods to structured data, with results checked against the evidence.</p></div>
+      </div>
+      <p class="sub" style="margin:0">I am also completing an AI and Machine Learning certification program from Masai School in collaboration with IIT Patna (December 2026).</p>
     </section>
 
     <section id="learning">
@@ -224,7 +295,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
 
     <section id="contact" class="contact">
       <h2>Get in touch</h2>
-      <p>I am open to senior Java, technical lead and reliability roles. The quickest way to reach me is email.</p>
+      <p>I am open to senior Java, technical lead and site reliability roles. The quickest way to reach me is email.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:maheshdbhargava@gmail.com">Email me</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/maheshdbhargava" rel="noopener">Open LinkedIn</a>
